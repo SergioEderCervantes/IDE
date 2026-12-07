@@ -245,6 +245,39 @@ def test_exponente_negativo_da_1(tm_exe, tmp_path):
 
 
 # ─── Ejercicios del PDF de la entrega final ──────────────────────────────────
+# samples/ejercicios/grupoNN/ tiene los 5 ejercicios de cada grupo del PDF, numerados
+# como ahí (k_nombre.txt). Un ejercicio que aparece en varios grupos es una copia del
+# mismo archivo; test_grupos_del_pdf revisa que las copias no se separen.
+
+_GRUPOS = sorted(_EJERCICIOS.glob("grupo*"))
+
+
+def _ejercicio(nombre: str) -> Path:
+    """La primera copia de un ejercicio (por su nombre, sin el número ni el grupo)."""
+    for grupo in _GRUPOS:
+        for archivo in grupo.glob(f"?_{nombre}.txt"):
+            return archivo
+    raise FileNotFoundError(nombre)
+
+
+def test_grupos_del_pdf():
+    assert [g.name for g in _GRUPOS] == [f"grupo{n:02d}" for n in range(1, 13)]
+    copias: dict[str, str] = {}
+    for grupo in _GRUPOS:
+        archivos = sorted(grupo.glob("*.txt"))
+        assert [a.name[:2] for a in archivos] == ["1_", "2_", "3_", "4_", "5_"], grupo.name
+        for archivo in archivos:
+            texto = archivo.read_text(encoding="utf-8")
+            assert copias.setdefault(archivo.name[2:], texto) == texto, archivo
+
+
+@pytest.mark.parametrize("archivo", sorted(_EJERCICIOS.glob("grupo*/*.txt")),
+                         ids=lambda a: f"{a.parent.name}/{a.name}")
+def test_ejercicio_compila_sin_errores(archivo):
+    r = compile_source(archivo.read_text(encoding="utf-8"), "execution", "prueba.tm")
+    assert not any(r.errores.values()), r.errores
+    assert r.tm is not None
+
 
 @pytest.mark.parametrize("nombre, entradas, esperado", [
     ("inverso", [1, 2, 3, 4], [4, 3, 2, 1]),
@@ -295,9 +328,56 @@ def test_exponente_negativo_da_1(tm_exe, tmp_path):
      [101, 3501100, 101, 102, 12000, 103, 24000000, 103, 24000000]),
     ("estadio", [10, 20.5, 30, 40, 50.25, 1, 2, 3, 4, 5, 1, 1, 3, -1, -1],
      [1, 2, 20, 3, 4, 120, 5, 1, 50.25, 1, 3, 30, 5, 0, 4, 0, 1, 220.25]),
+    # secuenciales que faltaban
+    ("rectangulo", [4, 2.5], [13, 10]),
+    ("cambio", [37.5, 50], [12.5]),
+    # selectivos que faltaban
+    ("grillo", [100], [65]),
+    ("grillo", [0], [40]),
+    ("grillo", [-3], [-1]),
+    ("descendente", [3, 9, 5], [9, 5, 3]),
+    ("descendente", [9, 3, 5], [9, 5, 3]),
+    ("descendente", [5, 3, 9], [9, 5, 3]),
+    ("descendente", [1, 2, 3], [3, 2, 1]),
+    ("descendente", [3, 2, 1], [3, 2, 1]),
+    ("descendente", [2, 3, 1], [3, 2, 1]),
+    ("orden_creciente", [3, 1, 2], [1, 2, 3]),
+    ("orden_creciente", [2, 3, 1], [1, 2, 3]),
+    ("orden_creciente", [3, 2, 1], [1, 2, 3]),
+    ("orden_creciente", [2, 2, 1], [1, 2, 2]),
+    ("orden_creciente", [5, 5, 5], [5, 5, 5]),
+    ("funcion_val", [1, 7], [700]),
+    ("funcion_val", [2, 3], [1000000]),
+    ("funcion_val", [3, 8], [12.5]),
+    ("funcion_val", [9, 4], [0]),
+    ("horas_extras", [1000, 2, 10], [1380]),
+    ("horas_extras", [1000, 4, 40], [3100]),
+    ("horas_extras", [1000, 5, 10], [1000]),
+    ("facultades", [1001, 1, 6, 8.8], [1001, 1, 1]),
+    ("facultades", [1002, 2, 6, 9.5], [0]),
+    ("facultades", [1003, 4, 6, 8.6], [1003, 4, 1]),
+    ("facultades", [1004, 3, 6, 8.5], [0]),
+    ("aprobado", [8], [1]),
+    ("aprobado", [7.9], [0]),
+    ("hospital", [2, 30, 5], [80]),
+    ("hospital", [4, 18, 10], [352]),
+    ("descuento", [400], [400]),
+    ("descuento", [1000], [950]),
+    ("descuento", [5000], [4450]),
+    ("descuento", [15000], [12300]),
+    ("descuento", [20000], [15000]),
+    ("aumento_categoria", [2, 1000], [2, 1100]),
+    ("aumento_categoria", [7, 1000], [7, 1000]),
+    ("llamadas_zona", [18, 10], [45]),
+    ("llamadas_zona", [15, 3], [6.6]),
+    ("llamadas_zona", [99, 5], [0]),
+    # repetitivos que faltaban
+    ("ventas", [5, 150, 200, 250, 399.5, 400], [2, 350, 2, 649.5, 1, 400]),
+    ("llamadas", [1, 5, 2, 2, 3, 4, 0], [7.59 + 2 * 3.03, 1.20, 0, 7.59 + 2 * 3.03 + 1.20]),
+    ("llamadas", [3, 1] * 51 + [0], [0] * 50 + [0.60, 0.60]),
 ])
 def test_ejercicios(tm_exe, tmp_path, nombre, entradas, esperado):
-    fuente = (_EJERCICIOS / f"{nombre}.txt").read_text(encoding="utf-8")
+    fuente = _ejercicio(nombre).read_text(encoding="utf-8")
     assert _ejecutar(tm_exe, tmp_path, fuente, entradas) == pytest.approx(esperado, rel=1e-9)
 
 

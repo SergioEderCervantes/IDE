@@ -1,0 +1,10 @@
+// Selectivo: aprobado = 1 si la calificación es mayor o igual que 8, reprobado = 0 si no
+main {
+  float calificacion;
+  cin >> calificacion;
+  if calificacion >= 8 then
+    cout << 1;
+  else
+    cout << 0;
+  end
+}

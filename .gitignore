@@ -15,6 +15,9 @@ entrega/
 EjericiosFinalesCompisII.pdf
 Entrega_Final_Proyecto_Compiladores_II_UAA.pdf
 
+# Simulador TM compilado en Linux con TM/compilar_tm.sh (tm.exe sí se versiona)
+TM/tm
+
 # Salidas del compilador (programa.ci y programa.tm junto a cada fuente), salvo las de
 # referencia de la materia
 *.ci

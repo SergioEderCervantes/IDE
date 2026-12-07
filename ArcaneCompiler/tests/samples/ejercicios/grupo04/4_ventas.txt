@@ -1,0 +1,32 @@
+// Repetitivo: N ventas clasificadas en $200 o menos, más de $200 y menos de $400, y $400
+// o más. Imprime, para cada grupo en ese orden, cuántas ventas hubo y cuánto suman.
+main {
+  int n, i, c1, c2, c3;
+  float venta, s1, s2, s3;
+  cin >> n;
+  c1 = 0; c2 = 0; c3 = 0;
+  s1 = 0; s2 = 0; s3 = 0;
+  i = 1;
+  while i <= n {
+    cin >> venta;
+    if venta <= 200 then
+      c1++;
+      s1 = s1 + venta;
+    else
+      if venta < 400 then
+        c2++;
+        s2 = s2 + venta;
+      else
+        c3++;
+        s3 = s3 + venta;
+      end
+    end
+    i++;
+  }
+  cout << c1;
+  cout << s1;
+  cout << c2;
+  cout << s2;
+  cout << c3;
+  cout << s3;
+}

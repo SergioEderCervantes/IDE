@@ -1,0 +1,20 @@
+// Selectivo: costo total de un paciente según el tipo de enfermedad (costo por día:
+// 1 = $25, 2 = $16, 3 = $20, 4 = $32) y los días internado; con edad entre 14 y 22 años
+// el costo aumenta 10%
+main {
+  int tipo, edad, dias;
+  float diario, total;
+  cin >> tipo;
+  cin >> edad;
+  cin >> dias;
+  diario = 0;
+  if tipo == 1 then diario = 25; end
+  if tipo == 2 then diario = 16; end
+  if tipo == 3 then diario = 20; end
+  if tipo == 4 then diario = 32; end
+  total = diario * dias;
+  if edad >= 14 && edad <= 22 then
+    total = total * 1.10;
+  end
+  cout << total;
+}

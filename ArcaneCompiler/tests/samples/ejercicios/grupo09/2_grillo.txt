@@ -1,0 +1,13 @@
+// Selectivo: temperatura (°F) según los sonidos del grillo por minuto, T = N / 4 + 40.
+// Si N es negativo el dato no es válido e imprime -1.
+main {
+  int n;
+  float t;
+  cin >> n;
+  if n >= 0 then
+    t = n / 4.0 + 40;
+    cout << t;
+  else
+    cout << -1;
+  end
+}

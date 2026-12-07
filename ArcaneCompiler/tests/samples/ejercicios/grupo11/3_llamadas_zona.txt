@@ -1,0 +1,18 @@
+// Selectivo: costo de una llamada internacional según la clave de la zona y los minutos.
+// Precio por minuto: 12 América del Norte $2, 15 América Central $2.2, 18 América del Sur
+// $4.5, 19 Europa $3.5, 23 Asia $6, 25 África $6, 29 Oceanía $5. Clave inválida: 0.
+main {
+  int clave, minutos;
+  float precio, costo;
+  cin >> clave;
+  cin >> minutos;
+  precio = 0;
+  if clave == 12 then precio = 2; end
+  if clave == 15 then precio = 2.2; end
+  if clave == 18 then precio = 4.5; end
+  if clave == 19 then precio = 3.5; end
+  if clave == 23 || clave == 25 then precio = 6; end
+  if clave == 29 then precio = 5; end
+  costo = precio * minutos;
+  cout << costo;
+}

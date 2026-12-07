@@ -1,0 +1,10 @@
+// Secuencial: perímetro y área de un rectángulo dadas la base y la altura
+main {
+  float base, altura, perimetro, area;
+  cin >> base;
+  cin >> altura;
+  perimetro = 2 * (base + altura);
+  area = base * altura;
+  cout << perimetro;
+  cout << area;
+}

@@ -1,0 +1,22 @@
+// Selectivo: dados NUM y V (enteros), VAL = 100 * V si NUM = 1, 100 ^ V si NUM = 2,
+// 100 / V si NUM = 3 y 0 con cualquier otro NUM
+main {
+  int num, v;
+  float val;
+  cin >> num;
+  cin >> v;
+  if num == 1 then
+    val = 100 * v;
+  else
+    if num == 2 then
+      val = 100.0 ^ v;
+    else
+      if num == 3 then
+        val = 100.0 / v;
+      else
+        val = 0;
+      end
+    end
+  end
+  cout << val;
+}

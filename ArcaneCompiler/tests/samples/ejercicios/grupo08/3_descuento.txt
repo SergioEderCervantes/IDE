@@ -1,0 +1,25 @@
+// Selectivo: lo que paga el cliente según el monto de la compra. Descuento: menos de $500,
+// ninguno; de $500 a $1 000, 5%; hasta $7 000, 11%; hasta $15 000, 18%; más, 25%.
+main {
+  float monto, descuento, pagar;
+  cin >> monto;
+  if monto < 500 then
+    descuento = 0;
+  else
+    if monto <= 1000 then
+      descuento = 0.05;
+    else
+      if monto <= 7000 then
+        descuento = 0.11;
+      else
+        if monto <= 15000 then
+          descuento = 0.18;
+        else
+          descuento = 0.25;
+        end
+      end
+    end
+  end
+  pagar = monto - monto * descuento;
+  cout << pagar;
+}

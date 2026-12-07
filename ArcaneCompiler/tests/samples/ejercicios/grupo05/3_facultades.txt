@@ -1,0 +1,33 @@
+// Selectivo: matrícula, carrera (1 = Economía, 2 = Computación, 3 = Administración,
+// 4 = Contabilidad), semestre y promedio. Si el alumno es aceptado en una facultad menor
+// imprime su matrícula, su carrera y 1 (Aceptado=1); si no, imprime 0.
+//   Economía:       semestre >= 6 y promedio >= 8.8
+//   Computación:    semestre > 6  y promedio > 8.5
+//   Administración: semestre > 5  y promedio > 8.5
+//   Contabilidad:   semestre > 5  y promedio > 8.5
+main {
+  int matricula, carrera, semestre;
+  float promedio;
+  bool aceptado;
+  cin >> matricula;
+  cin >> carrera;
+  cin >> semestre;
+  cin >> promedio;
+  aceptado = false;
+  if carrera == 1 then
+    aceptado = semestre >= 6 && promedio >= 8.8;
+  end
+  if carrera == 2 then
+    aceptado = semestre > 6 && promedio > 8.5;
+  end
+  if carrera == 3 || carrera == 4 then
+    aceptado = semestre > 5 && promedio > 8.5;
+  end
+  if aceptado then
+    cout << matricula;
+    cout << carrera;
+    cout << 1;
+  else
+    cout << 0;
+  end
+}

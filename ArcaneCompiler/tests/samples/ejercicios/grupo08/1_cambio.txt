@@ -1,0 +1,8 @@
+// Secuencial: cambio que se entrega al cliente dados el costo del artículo y lo que pagó
+main {
+  float costo, pago, cambio;
+  cin >> costo;
+  cin >> pago;
+  cambio = pago - costo;
+  cout << cambio;
+}

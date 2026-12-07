@@ -32,7 +32,8 @@ IDE/
 │   │   ├── tm/              código para la máquina TM (.tm): cgen.py y code.py
 │   │   └── utils/           formato de la salida
 │   └── tests/               pruebas (pytest); samples/ tiene los programas de ejemplo
-│                            (tiny/: los de la materia; ejercicios/: del PDF de la entrega)
+│                            (tiny/: los de la materia; ejercicios/grupoNN/: los 5
+│                            ejercicios de cada grupo del PDF de la entrega)
 └── ArcaneIDE/src/
     ├── main.py
     ├── core/                ejecuta el compilador y maneja los archivos
@@ -153,7 +154,10 @@ tenga errores; solo devuelve 1 si se le llama mal.
 `tests/samples/tiny/` tiene los programas del TINY de la materia escritos en nuestro
 lenguaje. En `tiny/esperado/` están el `.ci` y el `.tm` que da el `tiny.exe` de la maestra
 para cada uno, y nuestro código debe ser igual línea por línea. `tests/samples/ejercicios/`
-tiene ejercicios del PDF de la entrega final. Las pruebas de `test_tm.py` los ejecutan en el
+tiene los ejercicios del PDF de la entrega final, una carpeta por grupo (`grupo01` a
+`grupo12`) con sus 5 ejercicios numerados como en el PDF: 1 secuencial, 2 y 3 selectivos, 4 y
+5 repetitivos. Un ejercicio que se repite en varios grupos es una copia del mismo archivo, y
+una prueba revisa que las copias sigan iguales. Las pruebas de `test_tm.py` los ejecutan en el
 simulador real y revisan los resultados.
 
 ## El lenguaje

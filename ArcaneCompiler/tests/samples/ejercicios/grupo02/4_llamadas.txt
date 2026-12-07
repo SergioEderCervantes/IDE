@@ -1,0 +1,33 @@
+// Repetitivo: costo de un conjunto de llamadas. Por cada una se lee el tipo
+// (1 = internacional, 2 = nacional, 3 = local) y la duración en minutos; el tipo 0
+// termina los datos. Imprime el costo de cada llamada y al final el total a pagar.
+//   Internacional: $7.59 los 3 primeros minutos y $3.03 cada minuto adicional.
+//   Nacional:      $1.20 los 3 primeros minutos y $0.48 cada minuto adicional.
+//   Local:         las primeras 50 llamadas no se cobran; luego $0.60 cada una.
+main {
+  int tipo, minutos, locales;
+  float costo, total;
+  total = 0;
+  locales = 0;
+  cin >> tipo;
+  while tipo != 0 {
+    cin >> minutos;
+    costo = 0;
+    if tipo == 1 then
+      costo = 7.59;
+      if minutos > 3 then costo = costo + (minutos - 3) * 3.03; end
+    end
+    if tipo == 2 then
+      costo = 1.20;
+      if minutos > 3 then costo = costo + (minutos - 3) * 0.48; end
+    end
+    if tipo == 3 then
+      locales++;
+      if locales > 50 then costo = 0.60; end
+    end
+    total = total + costo;
+    cout << costo;
+    cin >> tipo;
+  }
+  cout << total;
+}
