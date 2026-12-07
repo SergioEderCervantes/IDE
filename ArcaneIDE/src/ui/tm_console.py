@@ -32,7 +32,9 @@ class TMConsole(QWidget):
         self._runner.fallo.connect(self._al_fallar)
         self._archivo: Optional[str] = None
         self._pendiente = ""   # el final de una línea que todavía no llega completa
-        self._eco_g = False    # falta mostrar el 'g' que se mandó solo al iniciar
+        # Falta saltar el saludo del simulador y su primera pregunta de comando, que el IDE
+        # ya contestó con 'g': la consola empieza directo con lo que pide o imprime el programa
+        self._saltar_saludo = False
 
         self._estado = QLabel()
         self._estado.setWordWrap(True)
@@ -110,8 +112,8 @@ class TMConsole(QWidget):
         self._runner.detener()  # antes de limpiar: al cerrarse escribe lo que le quedaba
         self._texto.clear()
         self._pendiente = ""
-        self._eco_g = True
-        self._estado.setText(f"Simulador TM: {Path(self._archivo).name}, ejecutando (g)…")
+        self._saltar_saludo = True
+        self._estado.setText(f"Simulador TM: {Path(self._archivo).name}, ejecutando…")
         self._runner.iniciar(self._archivo)  # si falla, _al_fallar cambia el estado
         self._actualizar_botones()
         self._entrada.setFocus()
@@ -131,13 +133,14 @@ class TMConsole(QWidget):
     def _mostrar(self, datos: str) -> None:
         texto = self._pendiente + datos.replace("\r\n", "\n")
         self._pendiente = ""
-        if self._eco_g and _PREGUNTA_COMANDO in texto:
-            # El primer prompt de comandos lo contestó el 'g' automático
-            corte = texto.index(_PREGUNTA_COMANDO) + len(_PREGUNTA_COMANDO)
-            self._procesar(texto[:corte])
-            self._eco("g")
-            self._eco_g = False
-            texto = texto[corte:]
+        if self._saltar_saludo:
+            if _PREGUNTA_COMANDO not in texto:
+                # El saludo todavía no llega completo. Si el simulador se cierra antes (no
+                # pudo cargar el .tm), _al_terminar muestra lo que dijo.
+                self._pendiente = texto
+                return
+            texto = texto[texto.index(_PREGUNTA_COMANDO) + len(_PREGUNTA_COMANDO):]
+            self._saltar_saludo = False
         self._procesar(texto)
 
     def _procesar(self, texto: str) -> None:
